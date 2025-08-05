@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: repo2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: repo2
+  template:
+    metadata:
+      labels:
+        app: repo2
+    spec:
+      containers:
+      - name: repo2
+        image: myacr.azurecr.io/repo2:latest
+        ports:
+        - containerPort: 8080
